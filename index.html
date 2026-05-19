@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Premier Life Settlements | Sell Your Life Insurance Policy For Cash</title>
+
+<meta name="description" content="Confidential life insurance policy reviews for individuals age 65+ seeking financial flexibility, retirement support, or immediate cash access through life settlements."/>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/bundled/lenis.min.js"></script>
+
+<style>
+:root{
+--bg:#07111d;
+--bg2:#0d1726;
+--card:rgba(255,255,255,0.06);
+--line:rgba(255,255,255,0.12);
+--text:#f4f7fb;
+--muted:#b4c1d3;
+--gold:#d6b980;
+--blue:#77b4ff;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+font-family:Inter,system-ui,sans-serif;
+background:
+radial-gradient(circle at top left, rgba(73,123,255,.18), transparent 35%),
+radial-gradient(circle at bottom right, rgba(214,185,128,.16), transparent 35%),
+linear-gradient(180deg,var(--bg),#050b13 60%);
+color:var(--text);
+overflow-x:hidden;
+}
+
+::selection{
+background:#c9b17f;
+color:#000;
+}
+
+.grid-overlay{
+position:fixed;
+inset:0;
+background-image:
+linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+background-size:60px 60px;
+pointer-events:none;
+z-index:1;
+mask-image:linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);
+}
+
+.glow{
+position:absolute;
+width:600px;
+height:600px;
+border-radius:50%;
+background:radial-gradient(circle, rgba(100,170,255,.18), transparent 70%);
+filter:blur(40px);
+z-index:0;
+}
+
+.glass{
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(18px);
+-webkit-backdrop-filter:blur(18px);
+border:1px solid rgba(255,255,255,.08);
+}
+
+.card-hover{
+transition:all .45s ease;
+}
+
+.card-hover:hover{
+transform:translateY(-10px);
+border-color:rgba(214,185,128,.3);
+box-shadow:0 20px 60px rgba(0,0,0,.35);
+}
+
+.hero-gradient{
+background:
+radial-gradient(circle at center, rgba(255,255,255,.09), transparent 50%),
+linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.01));
+}
+
+.btn-primary{
+position:relative;
+overflow:hidden;
+background:linear-gradient(135deg,#f5e0b2,#cda25d);
+color:#0c1118;
+font-weight:700;
+transition:all .35s ease;
+}
+
+.btn-primary:hover{
+transform:translateY(-3px);
+box-shadow:0 20px 40px rgba(205,162,93,.35);
+}
+
+.btn-primary::before{
+content:'';
+position:absolute;
+inset:0;
+background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);
+transform:translateX(-100%);
+transition:1s;
+}
+
+.btn-primary:hover::before{
+transform:translateX(100%);
+}
+
+.btn-secondary{
+background:rgba(255,255,255,.06);
+border:1px solid rgba(255,255,255,.12);
+}
+
+.btn-secondary:hover{
+background:rgba(255,255,255,.12);
+}
+
+.input{
+width:100%;
+padding:18px 18px;
+border-radius:18px;
+background:rgba(255,255,255,.04);
+border:1px solid rgba(255,255,255,.08);
+color:#fff;
+font-size:1rem;
+outline:none;
+transition:.3s;
+}
+
+.input:focus{
+border-color:rgba(214,185,128,.7);
+box-shadow:0 0 0 4px rgba(214,185,128,.15);
+}
+
+.section-line{
+height:1px;
+background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);
+}
+
+.floating-badge{
+animation:float 5s ease-in-out infinite;
+}
+
+@keyframes float{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-10px)}
+}
+
+.process-line{
+position:absolute;
+top:40px;
+left:50%;
+transform:translateX(-50%);
+width:2px;
+height:100%;
+background:linear-gradient(180deg, rgba(255,255,255,.18), transparent);
+}
+
+.accordion-content{
+max-height:0;
+overflow:hidden;
+transition:max-height .5s ease;
+}
+
+.ambient-particle{
+position:absolute;
+border-radius:50%;
+background:rgba(255,255,255,.08);
+animation:particle 12s linear infinite;
+}
+
+@keyframes particle{
+0%{
+transform:translateY(0) scale(1);
+opacity:0;
+}
+10%{
+opacity:1;
+}
+90%{
+opacity:1;
+}
+100%{
+transform:translateY(-1000px) scale(1.4);
+opacity:0;
+}
+}
+
+.marquee{
+display:flex;
+gap:80px;
+white-space:nowrap;
+animation:marquee 24s linear infinite;
+}
+
+@keyframes marquee{
+0%{transform:translateX(0)}
+100%{transform:translateX(-50%)}
+}
+
+.hero-orb{
+position:absolute;
+border-radius:50%;
+filter:blur(60px);
+opacity:.45;
+animation:pulse 6s infinite ease-in-out;
+}
+
+@keyframes pulse{
+0%,100%{
+transform:scale(1);
+opacity:.35;
+}
+50%{
+transform:scale(1.12);
+opacity:.55;
+}
+}
+
+@media(max-width:768px){
+.hero-title{
+font-size:3rem !important;
+line-height:1.1 !important;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="grid-overlay"></div>
+
+<div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+<div class="hero-orb w-[500px] h-[500px] bg-blue-500 top-[-100px] left-[-100px]"></div>
+<div class="hero-orb w-[450px] h-[450px] bg-amber-300 bottom-[-100px] right-[-100px]"></div>
+
+<div class="ambient-particle w-2 h-2 left-[10%] bottom-0"></div>
+<div class="ambient-particle w-1 h-1 left-[30%] bottom-[-40px]" style="animation-delay:2s"></div>
+<div class="ambient-particle w-3 h-3 left-[50%] bottom-[-60px]" style="animation-delay:4s"></div>
+<div class="ambient-particle w-2 h-2 left-[70%] bottom-[-30px]" style="animation-delay:1s"></div>
+<div class="ambient-particle w-1 h-1 left-[85%] bottom-[-50px]" style="animation-delay:3s"></div>
+</div>
+
+<header class="fixed top-0 left-0 w-full z-50 backdrop-blur-xl border-b border-white/5 bg-black/10">
+<div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-200 to-amber-500 flex items-center justify-center text-black font-black text-lg">
+PL
+</div>
+
+<div>
+<div class="text-lg font-semibold">Premier Life Settlements</div>
+<div class="text-xs text-slate-400">Confidential Policy Reviews Nationwide</div>
+</div>
+</div>
+
+<nav class="hidden lg:flex gap-10 text-sm text-slate-300">
+<a href="#eligibility" class="hover:text-white transition">Eligibility</a>
+<a href="#process" class="hover:text-white transition">Process</a>
+<a href="#trust" class="hover:text-white transition">Trust</a>
+<a href="#coverage" class="hover:text-white transition">Coverage</a>
+<a href="#faq" class="hover:text-white transition">FAQ</a>
+</nav>
+
+<a href="#eligibility" class="px-6 py-3 rounded-full btn-primary">
+Free Policy Review
+</a>
+
+</div>
+</header>
+
+<section class="min-h-screen relative overflow-hidden flex items-center pt-40">
+
+<div class="absolute inset-0 hero-gradient"></div>
+
+<div class="max-w-7xl mx-auto px-6 relative z-10 w-full">
+
+<div class="grid lg:grid-cols-2 gap-20 items-center">
+
+<div>
+
+<div class="inline-flex items-center gap-3 px-5 py-3 rounded-full glass mb-10 floating-badge">
+<div class="w-2 h-2 rounded-full bg-emerald-400"></div>
+<span class="text-sm text-slate-200">
+Confidential Reviews • No Obligation • Secure Information
+</span>
+</div>
+
+<h1 class="hero-title text-6xl lg:text-8xl font-black leading-[0.95] tracking-tight mb-8">
+Your Life
+Insurance Policy
+May Be Worth
+<span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 to-amber-500">
+Cash Today
+</span>
+</h1>
+
+<p class="text-xl text-slate-300 leading-relaxed max-w-2xl mb-10">
+For qualified policy holders age 65 and older, a life settlement may provide immediate financial flexibility through a confidential cash offer. Our specialists help families explore options with clarity, compassion, and complete discretion.
+</p>
+
+<div class="flex flex-wrap gap-5 mb-12">
+<a href="#eligibility" class="px-8 py-5 rounded-2xl btn-primary text-lg">
+Check Eligibility
+</a>
+
+<a href="#coverage" class="px-8 py-5 rounded-2xl btn-secondary text-lg">
+Explore Coverage Options
+</a>
+</div>
+
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+
+<div class="glass rounded-2xl p-5">
+<div class="text-2xl font-bold mb-1">65+</div>
+<div class="text-sm text-slate-400">Age Qualification</div>
+</div>
+
+<div class="glass rounded-2xl p-5">
+<div class="text-2xl font-bold mb-1">$100K+</div>
+<div class="text-sm text-slate-400">Policy Value</div>
+</div>
+
+<div class="glass rounded-2xl p-5">
+<div class="text-2xl font-bold mb-1">Private</div>
+<div class="text-sm text-slate-400">Confidential Review</div>
+</div>
+
+<div class="glass rounded-2xl p-5">
+<div class="text-2xl font-bold mb-1">Free</div>
+<div class="text-sm text-slate-400">No Obligation</div>
+</div>
+
+</div>
+
+</div>
+
+<div class="relative">
+
+<div class="glass rounded-[40px] p-8 lg:p-10 relative overflow-hidden border border-white/10 shadow-2xl">
+
+<div class="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent pointer-events-none"></div>
+
+<div class="flex items-center justify-between mb-10">
+<div>
+<div class="text-3xl font-bold mb-2">Quick Qualification Review</div>
+<div class="text-slate-400">Secure & Confidential Submission</div>
+</div>
+
+<div class="w-16 h-16 rounded-3xl bg-gradient-to-br from-amber-200 to-amber-500 flex items-center justify-center">
+<svg width="28" height="28" fill="none" stroke="#111" stroke-width="2">
+<path d="M14 2l9 4v6c0 5.55-3.84 10.74-9 12-5.16-1.26-9-6.45-9-12V6l9-4z"/>
+</svg>
+</div>
+</div>
+
+<form class="space-y-5">
+
+<div class="grid md:grid-cols-2 gap-5">
+<input class="input" placeholder="Full Name"/>
+<input class="input" placeholder="Phone Number"/>
+</div>
+
+<div class="grid md:grid-cols-2 gap-5">
+<input class="input" placeholder="Email Address"/>
+<select class="input">
+<option>Age Range</option>
+<option>65 - 70</option>
+<option>71 - 80</option>
+<option>81+</option>
+</select>
+</div>
+
+<div class="grid md:grid-cols-2 gap-5">
+<select class="input">
+<option>Policy Amount</option>
+<option>$100,000 - $250,000</option>
+<option>$250,000 - $500,000</option>
+<option>$500,000+</option>
+</select>
+
+<select class="input">
+<option>Policy Type</option>
+<option>Universal Life</option>
+<option>Whole Life</option>
+<option>Term Life</option>
+</select>
+</div>
+
+<textarea class="input min-h-[140px]" placeholder="Recent medical changes or financial planning goals"></textarea>
+
+<button class="w-full py-5 rounded-2xl btn-primary text-lg">
+Request Free Policy Review
+</button>
+
+<div class="grid grid-cols-3 gap-4 text-center pt-4">
+<div>
+<div class="font-semibold">Secure</div>
+<div class="text-xs text-slate-400">Encrypted Submission</div>
+</div>
+
+<div>
+<div class="font-semibold">Private</div>
+<div class="text-xs text-slate-400">Confidential Process</div>
+</div>
+
+<div>
+<div class="font-semibold">No Cost</div>
+<div class="text-xs text-slate-400">No Obligation</div>
+</div>
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+</section>
+
+<div class="section-line"></div>
+
+<section class="py-32 relative overflow-hidden" id="eligibility">
+
+<div class="max-w-7xl mx-auto px-6">
+
+<div class="text-center max-w-4xl mx-auto mb-24">
+<div class="text-amber-300 uppercase tracking-[0.3em] text-sm mb-6">
+Eligibility Overview
+</div>
+
+<h2 class="text-5xl lg:text-6xl font-black mb-8">
+A Structured Review
+Built Around Your Situation
+</h2>
+
+<p class="text-xl text-slate-300 leading-relaxed">
+Many policy holders are unaware their coverage may hold significant present-day value. Our specialists review policy details, age qualifications, and medical changes to determine potential eligibility.
+</p>
+</div>
+
+<div class="grid lg:grid-cols-3 gap-8">
+
+<div class="glass rounded-[32px] p-10 card-hover">
+<div class="w-16 h-16 rounded-3xl bg-white/10 flex items-center justify-center mb-8">
+<span class="text-2xl">01</span>
+</div>
+
+<h3 class="text-3xl font-bold mb-5">Policy Evaluation</h3>
+
+<p class="text-slate-300 leading-relaxed mb-8">
+A specialist reviews your policy structure, ownership details, and current coverage information.
+</p>
+
+<ul class="space-y-4 text-slate-300">
+<li>• $100,000+ policies commonly reviewed</li>
+<li>• Universal, whole, and term coverage</li>
+<li>• Long-term policy holders welcome</li>
+</ul>
+</div>
+
+<div class="glass rounded-[32px] p-10 card-hover">
+<div class="w-16 h-16 rounded-3xl bg-white/10 flex items-center justify-center mb-8">
+<span class="text-2xl">02</span>
+</div>
+
+<h3 class="text-3xl font-bold mb-5">Health & Age Review</h3>
+
+<p class="text-slate-300 leading-relaxed mb-8">
+Eligibility may increase following certain medical developments or changes in long-term financial planning needs.
+</p>
+
+<ul class="space-y-4 text-slate-300">
+<li>• Age 65+ commonly qualifies</li>
+<li>• Recent medical changes considered</li>
+<li>• Retirement flexibility evaluations</li>
+</ul>
+</div>
+
+<div class="glass rounded-[32px] p-10 card-hover">
+<div class="w-16 h-16 rounded-3xl bg-white/10 flex items-center justify-center mb-8">
+<span class="text-2xl">03</span>
+</div>
+
+<h3 class="text-3xl font-bold mb-5">Confidential Guidance</h3>
+
+<p class="text-slate-300 leading-relaxed mb-8">
+Every conversation is private, pressure-free, and designed to help families make informed financial decisions.
+</p>
+
+<ul class="space-y-4 text-slate-300">
+<li>• No obligation to proceed</li>
+<li>• Secure information handling</li>
+<li>• Advisor support available</li>
+</ul>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<div class="section-line"></div>
+
+<section class="py-32 relative" id="process">
+
+<div class="max-w-6xl mx-auto px-6">
+
+<div class="text-center mb-24">
+<div class="text-amber-300 uppercase tracking-[0.3em] text-sm mb-6">
+How It Works
+</div>
+
+<h2 class="text-5xl lg:text-6xl font-black mb-8">
+A Calm, Transparent Process
+</h2>
+
+<p class="text-xl text-slate-300 max-w-3xl mx-auto">
+Every stage is designed to provide clarity, privacy, and professional guidance without pressure or obligation.
+</p>
+</div>
+
+<div class="relative">
+
+<div class="process-line hidden md:block"></div>
+
+<div class="space-y-16">
+
+<div class="glass rounded-[32px] p-10 md:flex items-center justify-between card-hover">
+<div class="max-w-xl">
+<div class="text-amber-300 mb-4">Step 01</div>
+<h3 class="text-4xl font-bold mb-4">Submit Your Information</h3>
+<p class="text-slate-300 leading-relaxed">
+Complete a confidential review form with your policy and contact information.
+</p>
+</div>
+
+<div class="text-7xl font-black text-white/10 mt-8 md:mt-0">
+01
+</div>
+</div>
+
+<div class="glass rounded-[32px] p-10 md:flex items-center justify-between card-hover">
+<div class="max-w-xl">
+<div class="text-amber-300 mb-4">Step 02</div>
+<h3 class="text-4xl font-bold mb-4">Speak With A Specialist</h3>
+<p class="text-slate-300 leading-relaxed">
+A dedicated advisor discusses your goals, policy details, and potential options.
+</p>
+</div>
+
+<div class="text-7xl font-black text-white/10 mt-8 md:mt-0">
+02
+</div>
+</div>
+
+<div class="glass rounded-[32px] p-10 md:flex items-center justify-between card-hover">
+<div class="max-w-xl">
+<div class="text-amber-300 mb-4">Step 03</div>
+<h3 class="text-4xl font-bold mb-4">Policy Review & Valuation</h3>
+<p class="text-slate-300 leading-relaxed">
+Your policy is professionally evaluated to determine potential market value.
+</p>
+</div>
+
+<div class="text-7xl font-black text-white/10 mt-8 md:mt-0">
+03
+</div>
+</div>
+
+<div class="glass rounded-[32px] p-10 md:flex items-center justify-between card-hover">
+<div class="max-w-xl">
+<div class="text-amber-300 mb-4">Step 04</div>
+<h3 class="text-4xl font-bold mb-4">Receive A Potential Offer</h3>
+<p class="text-slate-300 leading-relaxed">
+Qualified individuals may receive a confidential cash offer for their policy.
+</p>
+</div>
+
+<div class="text-7xl font-black text-white/10 mt-8 md:mt-0">
+04
+</div>
+</div>
+
+<div class="glass rounded-[32px] p-10 md:flex items-center justify-between card-hover">
+<div class="max-w-xl">
+<div class="text-amber-300 mb-4">Step 05</div>
+<h3 class="text-4xl font-bold mb-4">Decide Without Obligation</h3>
+<p class="text-slate-300 leading-relaxed">
+You remain fully in control throughout the process with no pressure to proceed.
+</p>
+</div>
+
+<div class="text-7xl font-black text-white/10 mt-8 md:mt-0">
+05
+</div>
+</div>
+
+</div>
+
+</div>
+
+</div>
+</section>
+
+<div class="section-line"></div>
+
+<section class="py-32 relative overflow-hidden">
+
+<div class="max-w-7xl mx-auto px-6">
+
+<div class="grid lg:grid-cols-2 gap-20 items-center">
+
+<div>
+<div class="text-amber-300 uppercase tracking-[0.3em] text-sm mb-6">
+Why Families Explore Life Settlements
+</div>
+
+<h2 class="text-5xl lg:text-6xl font-black mb-8">
+Financial Flexibility
+During Important Life Changes
+</h2>
+
+<p class="text-xl text-slate-300 leading-relaxed mb-12">
+Every family’s situation evolves. For some policy holders, accessing the value of an existing policy can create greater stability, freedom, and peace of mind.
+</p>
+
+<div class="space-y-6">
+
+<div class="glass rounded-3xl p-6 flex gap-5 items-start card-hover">
+<div class="w-14 h-14 rounded-2xl bg-white/10 flex items-center justify-center text-2xl">
++</div>
+
+<div>
+<h3 class="text-2xl font-semibold mb-2">Medical & Long-Term Care Expenses</h3>
+<p class="text-slate-300">
+Additional financial support during evolving healthcare needs.
+</p>
+</div>
+</div>
+
+<div class="glass rounded-3xl p-6 flex gap-5 items-start card-hover">
+<div class="w-14 h-14 rounded-2xl bg-white/10 flex items-center justify-center text-2xl">
++</div>
+
+<div>
+<h3 class="text-2xl font-semibold mb-2">Retirement Planning</h3>
+<p class="text-slate-300">
+Improved liquidity and greater flexibility during retirement years.
+</p>
+</div>
+</div>
+
+<div class="glass rounded-3xl p-6 flex gap-5 items-start card-hover">
+<div class="w-14 h-14 rounded-2xl bg-white/10 flex items-center justify-center text-2xl">
++</div>
+
+<div>
+<h3 class="text-2xl font-semibold mb-2">Rising Premium Costs</h3>
+<p class="text-slate-300">
+Relief from ongoing premium obligations that no longer align with current goals.
+</p>
+</div>
+</div>
+
+</div>
+</div>
+
+<div class="glass rounded-[40px] p-12 relative overflow-hidden">
+
+<div class="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent"></div>
+
+<div class="space-y-10 relative z-10">
+
+<div class="flex justify-between items-center">
+<div>
+<div class="text-5xl font-black">$4.2B+</div>
+<div class="text-slate-400 mt-2">Industry Settlement Volume</div>
+</div>
+
+<div class="w-24 h-24 rounded-full border border-white/10 flex items-center justify-center">
+<div class="w-14 h-14 rounded-full bg-gradient-to-br from-amber-200 to-amber-500"></div>
+</div>
+</div>
+
+<div class="section-line"></div>
+
+<div class="grid md:grid-cols-2 gap-8">
+
+<div>
+<div class="text-4xl font-black mb-2">98%</div>
+<div class="text-slate-400">Client Satisfaction Placeholder</div>
+</div>
+
+<div>
+<div class="text-4xl font-black mb-2">25+</div>
+<div class="text-slate-400">Years Combined Experience</div>
+</div>
+
+<div>
+<div class="text-4xl font-black mb-2">Nationwide</div>
+<div class="text-slate-400">Policy Review Network</div>
+</div>
+
+<div>
+<div class="text-4xl font-black mb-2">Secure</div>
+<div class="text-slate-400">Encrypted Information Handling</div>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+</section>
+
+<div class="section-line"></div>
+
+<section class="py-32" id="trust">
+
+<div class="max-w-7xl mx-auto px-6">
+
+<div class="text-center mb-24">
+<div class="text-amber-300 uppercase tracking-[0.3em] text-sm mb-6">
+Trust & Credibility
+</div>
+
+<h2 class="text-5xl lg:text-6xl font-black mb-8">
+Built Around Privacy,
+Security & Guidance
+</h2>
+
+<p class="text-xl text-slate-300 max-w-4xl mx-auto">
+Families trust our process because every interaction is designed to prioritize confidentiality, professionalism, and thoughtful financial guidance.
+</p>
+</div>
+
+<div class="overflow-hidden glass rounded-[40px] py-6 mb-20">
+<div class="marquee text-2xl font-semibold text-slate-300">
+<span>Licensed Specialists</span>
+<span>Confidential Reviews</span>
+<span>Secure Information</span>
+<span>No Obligation Consultations</span>
+<span>Nationwide Service</span>
+<span>Family Financial Guidance</span>
+<span>Licensed Specialists</span>
+<span>Confidential Reviews</span>
+<span>Secure Information</span>
+<span>No Obligation Consultations</span>
+</div>
+</div>
+
+<div class="grid lg:grid-cols-3 gap-8">
+
+<div class="glass rounded-[32px] p-10 card-hover">
+<h3 class="text-3xl font-bold mb-6">Enterprise-Level Security</h3>
+<p class="text-slate-300 leading-relaxed">
+All submitted information is handled through secure systems designed to protect sensitive policy and financial details.
+</p>
+</div>
+
+<div class="glass rounded-[32px] p-10 card-hover">
+<h3 class="text-3xl font-bold mb-6">Transparent Guidance</h3>
+<p class="text-slate-300 leading-relaxed">
+Clients remain fully informed throughout every stage of the review process with clear communication and support.
+</p>
+</div>
+
+<div class="glass rounded-[32px] p-10 card-hover">
+<h3 class="text-3xl font-bold mb-6">No Pressure Process</h3>
+<p class="text-slate-300 leading-relaxed">
+Every review is complimentary and carries absolutely no obligation to move forward with an offer.
+</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<div class="section-line"></div>
+
+<section class="py-32 relative overflow-hidden">
+
+<div class="max-w-7xl mx-auto px-6">
+
+<div class="text-center mb-24">
+<div class="text-amber-300 uppercase tracking-[0.3em] text-sm mb-6">
+Client Experiences
+</div>
+
+<h2 class="text-5xl lg:text-6xl font-black mb-8">
+Stories From Families
+Across The Country
+</h2>
+</div>
+
+<div class="grid lg:grid-cols-3 gap-8">
+
+<div class="glass rounded-[36px] p-10 card-hover">
+<div class="flex gap-1 text-amber-300 mb-8">
+★★★★★
+</div>
+
+<p class="text-xl leading-relaxed text-slate-200 mb-10">
+“The process was respectful, clear, and incredibly professional. Our advisor helped us understand options we never realized existed.”
+</p>
+
+<div>
+<div class="font-semibold text-lg">Margaret R.</div>
+<div class="text-slate-400">Retired Policy Holder</div>
+</div>
+</div>
+
+<div class="glass rounded-[36px] p-10 card-hover">
+<div class="flex gap-1 text-amber-300 mb-8">
+★★★★★
+</div>
+
+<p class="text-xl leading-relaxed text-slate-200 mb-10">
+“During a difficult medical period, the financial flexibility gave our family room to focus on what mattered most.”
+</p>
+
+<div>
+<div class="font-semibold text-lg">Thomas & Family</div>
+<div class="text-slate-400">Confidential Client Story</div>
+</div>
+</div>
+
+<div class="glass rounded-[36px] p-10 card-hover">
+<div class="flex gap-1 text-amber-300 mb-8">
+★★★★★
+</div>
+
+<p class="text-xl leading-relaxed text-slate-200 mb-10">
+“There was never pressure. Everything was explained carefully, and the entire experience felt secure and trustworthy.”
+</p>
+
+<div>
+<div class="font-semibold text-lg">Helen C.</div>
+<div class="text-slate-400">Policy Review Client</div>
+</div>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<div class="section-line"></div>
+
+<section class="py-32" id="coverage">
+
+<div class="max-w-7xl mx-auto px-6">
+
+<div class="grid lg:grid-cols-2 gap-20 items-center">
+
+<div>
+
+<div class="text-amber-300 uppercase tracking-[0.3em] text-sm mb-6">
+Coverage Education
+</div>
+
+<h2 class="text-5xl lg:text-6xl font-black mb-8">
+Life Insurance
+Still Matters
+</h2>
+
+<p class="text-xl text-slate-300 leading-relaxed mb-12">
+For families without existing coverage, life insurance remains one of the most important long-term financial planning tools available.
+</p>
+
+<div class="space-y-6">
+
+<div class="glass rounded-3xl p-6 card-hover">
+<h3 class="text-2xl font-semibold mb-3">Protect Family Stability</h3>
+<p class="text-slate-300">
+Coverage can help preserve financial continuity for loved ones during unexpected life events.
+</p>
+</div>
+
+<div class="glass rounded-3xl p-6 card-hover">
+<h3 class="text-2xl font-semibold mb-3">Support Final Expenses</h3>
+<p class="text-slate-300">
+Life insurance may help reduce funeral and end-of-life financial burdens for family members.
+</p>
+</div>
+
+<div class="glass rounded-3xl p-6 card-hover">
+<h3 class="text-2xl font-semibold mb-3">Long-Term Financial Planning</h3>
+<p class="text-slate-300">
+Coverage strategies can support retirement planning, estate preparation, and legacy protection.
+</p>
+</div>
+
+</div>
+
+</div>
+
+<div class="glass rounded-[40px] p-10">
+
+<div class="mb-10">
+<h3 class="text-4xl font-bold mb-4">
+Request A Free Coverage Consultation
+</h3>
+
+<p class="text-slate-300">
+Speak with a licensed advisor regarding available coverage options and long-term protection planning.
+</p>
+</div>
+
+<form class="space-y-5">
+
+<div class="grid md:grid-cols-2 gap-5">
+<input class="input" placeholder="Full Name"/>
+<input class="input" placeholder="Phone Number"/>
+</div>
+
+<div class="grid md:grid-cols-2 gap-5">
+<input class="input" placeholder="Email Address"/>
+<input class="input" placeholder="State"/>
+</div>
+
+<div class="grid md:grid-cols-2 gap-5">
+<select class="input">
+<option>Desired Coverage</option>
+<option>$100,000</option>
+<option>$250,000</option>
+<option>$500,000+</option>
+</select>
+
+<select class="input">
+<option>Tobacco Use</option>
+<option>No</option>
+<option>Yes</option>
+</select>
+</div>
+
+<button class="w-full py-5 rounded-2xl btn-primary text-lg">
+Request Free Quote
+</button>
+
+<div class="text-center text-slate-400 text-sm pt-3">
+No obligation consultation. Secure information handling.
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+</section>
+
+<div class="section-line"></div>
+
+<section class="py-32" id="faq">
+
+<div class="max-w-5xl mx-auto px-6">
+
+<div class="text-center mb-24">
+<div class="text-amber-300 uppercase tracking-[0.3em] text-sm mb-6">
+Frequently Asked Questions
+</div>
+
+<h2 class="text-5xl lg:text-6xl font-black mb-8">
+Answers Designed
+To Provide Clarity
+</h2>
+</div>
+
+<div class="space-y-6">
+
+<div class="glass rounded-3xl overflow-hidden faq-item">
+<button class="w-full text-left p-8 flex justify-between items-center faq-btn">
+<span class="text-2xl font-semibold">Who typically qualifies for a life settlement?</span>
+<span class="text-3xl">+</span>
+</button>
+
+<div class="accordion-content px-8">
+<p class="pb-8 text-slate-300 leading-relaxed">
+Individuals age 65 and older with policies commonly valued at $100,000 or more may qualify, particularly following certain medical or financial changes.
+</p>
+</div>
+</div>
+
+<div class="glass rounded-3xl overflow-hidden faq-item">
+<button class="w-full text-left p-8 flex justify-between items-center faq-btn">
+<span class="text-2xl font-semibold">Is there any obligation to accept an offer?</span>
+<span class="text-3xl">+</span>
+</button>
+
+<div class="accordion-content px-8">
+<p class="pb-8 text-slate-300 leading-relaxed">
+No. Reviews and consultations are complimentary, and clients remain fully in control throughout the process.
+</p>
+</div>
+</div>
+
+<div class="glass rounded-3xl overflow-hidden faq-item">
+<button class="w-full text-left p-8 flex justify-between items-center faq-btn">
+<span class="text-2xl font-semibold">Is my information kept confidential?</span>
+<span class="text-3xl">+</span>
+</button>
+
+<div class="accordion-content px-8">
+<p class="pb-8 text-slate-300 leading-relaxed">
+Yes. Information is handled through secure systems with confidentiality and privacy standards prioritized throughout the review process.
+</p>
+</div>
+</div>
+
+<div class="glass rounded-3xl overflow-hidden faq-item">
+<button class="w-full text-left p-8 flex justify-between items-center faq-btn">
+<span class="text-2xl font-semibold">How long does the review process take?</span>
+<span class="text-3xl">+</span>
+</button>
+
+<div class="accordion-content px-8">
+<p class="pb-8 text-slate-300 leading-relaxed">
+Review timelines vary based on policy structure and documentation, though initial consultations are typically scheduled promptly.
+</p>
+</div>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<div class="section-line"></div>
+
+<footer class="relative overflow-hidden">
+
+<div class="max-w-7xl mx-auto px-6 py-24">
+
+<div class="grid lg:grid-cols-4 gap-16 mb-20">
+
+<div>
+<div class="flex items-center gap-4 mb-8">
+<div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-200 to-amber-500"></div>
+
+<div>
+<div class="text-2xl font-bold">Premier Life Settlements</div>
+<div class="text-slate-400 text-sm">
+Confidential Policy Reviews Nationwide
+</div>
+</div>
+</div>
+
+<p class="text-slate-400 leading-relaxed">
+Professional life settlement guidance and policy review services designed to support individuals and families through evolving financial planning needs.
+</p>
+</div>
+
+<div>
+<h3 class="text-xl font-semibold mb-8">Navigation</h3>
+
+<ul class="space-y-4 text-slate-400">
+<li><a href="#eligibility" class="hover:text-white">Eligibility</a></li>
+<li><a href="#process" class="hover:text-white">How It Works</a></li>
+<li><a href="#trust" class="hover:text-white">Trust & Security</a></li>
+<li><a href="#coverage" class="hover:text-white">Life Insurance</a></li>
+<li><a href="#faq" class="hover:text-white">FAQ</a></li>
+</ul>
+</div>
+
+<div>
+<h3 class="text-xl font-semibold mb-8">Legal</h3>
+
+<ul class="space-y-4 text-slate-400">
+<li>Privacy Policy Placeholder</li>
+<li>Terms & Conditions Placeholder</li>
+<li>Licensing Placeholder</li>
+<li>Compliance Placeholder</li>
+<li>Accessibility Statement</li>
+</ul>
+</div>
+
+<div>
+<h3 class="text-xl font-semibold mb-8">Contact</h3>
+
+<ul class="space-y-4 text-slate-400">
+<li>Nationwide Service</li>
+<li>Licensed Advisors Available</li>
+<li>Confidential Consultations</li>
+<li>Secure Information Handling</li>
+<li>No Obligation Reviews</li>
+</ul>
+</div>
+
+</div>
+
+<div class="section-line mb-10"></div>
+
+<div class="flex flex-col lg:flex-row justify-between gap-6 text-slate-500 text-sm">
+<div>
+© 2026 Premier Life Settlements. All rights reserved.
+</div>
+
+<div>
+This website contains placeholder compliance and licensing information for development purposes.
+</div>
+</div>
+
+</div>
+
+</footer>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+const lenis = new Lenis({
+duration:1.2,
+smoothWheel:true
+});
+
+function raf(time){
+lenis.raf(time);
+requestAnimationFrame(raf);
+}
+requestAnimationFrame(raf);
+
+gsap.utils.toArray("section").forEach(section=>{
+gsap.from(section.querySelectorAll("h2, h3, p, .glass, form"),{
+opacity:0,
+y:60,
+duration:1,
+stagger:0.08,
+ease:"power3.out",
+scrollTrigger:{
+trigger:section,
+start:"top 80%"
+}
+});
+});
+
+gsap.from(".hero-title",{
+opacity:0,
+y:80,
+duration:1.4,
+ease:"power4.out"
+});
+
+gsap.from(".btn-primary, .btn-secondary",{
+opacity:0,
+y:40,
+stagger:0.15,
+duration:1,
+delay:.5,
+ease:"power3.out"
+});
+
+document.querySelectorAll(".faq-item").forEach(item=>{
+const btn = item.querySelector(".faq-btn");
+const content = item.querySelector(".accordion-content");
+
+btn.addEventListener("click",()=>{
+const open = content.style.maxHeight;
+
+document.querySelectorAll(".accordion-content").forEach(c=>{
+c.style.maxHeight = null;
+});
+
+if(!open){
+content.style.maxHeight = content.scrollHeight + "px";
+}
+});
+});
+
+document.querySelectorAll(".btn-primary").forEach(btn=>{
+btn.addEventListener("mousemove",(e)=>{
+const rect = btn.getBoundingClientRect();
+const x = e.clientX - rect.left;
+const y = e.clientY - rect.top;
+
+btn.style.background = `
+radial-gradient(circle at ${x}px ${y}px,
+rgba(255,255,255,.85),
+rgba(214,185,128,1) 40%,
+rgba(205,162,93,1))
+`;
+});
+
+btn.addEventListener("mouseleave",()=>{
+btn.style.background = "linear-gradient(135deg,#f5e0b2,#cda25d)";
+});
+});
+
+gsap.to(".hero-orb",{
+scale:1.2,
+repeat:-1,
+yoyo:true,
+duration:8,
+ease:"sine.inOut"
+});
+</script>
+
+</body>
+</html>
